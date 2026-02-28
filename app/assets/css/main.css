@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer theme {
+  :root {
+    --border-radius: 5px;
+    --box-shadow-x: 4px;
+    --box-shadow-y: 4px;
+    --reverse-box-shadow-x: -4px;
+    --reverse-box-shadow-y: -4px;
+
+    --heading-font-weight: 700;
+    --base-font-weight: 500;
+
+    --background: #ffffff;
+    --secondary-background: #ffffff;
+    --foreground: #000000;
+    --main-foreground: #000000;
+
+    /* Main yellow primary color requested by user */
+    --main: #dbfd00;
+
+    --border: #000000;
+    --ring: #000000;
+    --overlay: rgba(0, 0, 0, 0.8);
+
+    --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+
+    --font-inter: "Inter", sans-serif;
+    --font-space: "Space Grotesk", sans-serif;
+  }
+}
+
+@theme inline {
+  --color-main: var(--main);
+  --color-background: var(--background);
+  --color-secondary-background: var(--secondary-background);
+  --color-foreground: var(--foreground);
+  --color-main-foreground: var(--main-foreground);
+  --color-border: var(--border);
+  --color-overlay: var(--overlay);
+  --color-ring: var(--ring);
+
+  --spacing-boxShadowX: var(--box-shadow-x);
+  --spacing-boxShadowY: var(--box-shadow-y);
+  --spacing-reverseBoxShadowX: var(--reverse-box-shadow-x);
+  --spacing-reverseBoxShadowY: var(--reverse-box-shadow-y);
+
+  --radius-base: var(--border-radius);
+
+  --shadow-shadow: var(--shadow);
+
+  --font-weight-base: var(--base-font-weight);
+  --font-weight-heading: var(--heading-font-weight);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-inter);
+    background-color: var(--color-background);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(0, 0, 0, 0.05) 2px, transparent 2px);
+    background-size: 32px 32px;
+    color: var(--color-foreground);
+    font-weight: var(--font-weight-base);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-space);
+    font-weight: var(--font-weight-heading);
+  }
+}
+
+@layer utilities {
+  .hero-font {
+    font-family: var(--font-space);
+  }
+
+  /* Responsive custom utilities */
+  .shadow-neo-sm {
+    box-shadow: var(--shadow-sm-mobile);
+  }
+
+  .shadow-neo-md {
+    box-shadow: var(--shadow-md-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .shadow-neo-md {
+      box-shadow: var(--shadow-md-desktop);
+    }
+
+    .shadow-neo-lg {
+      box-shadow: var(--shadow-lg-desktop);
+    }
+  }
+}
